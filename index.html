@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>Nature photo labels</title>
+<style>
+:root{
+  --bg:#f4f5f2; --panel:#ffffff; --ink:#1b2226; --dim:#4c5960; --faint:#6b777e;
+  --line:#d6dcdf; --acc:#1d6f47; --acc-ink:#ffffff; --acc-soft:#e2f1e9; --warn:#9a5a12;
+  --img:#101314; --r:12px; --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100dvh}
+body{background:var(--bg);color:var(--ink);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;
+  -webkit-text-size-adjust:100%}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2f8fd0;outline-offset:2px}
+.hidden{display:none !important}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;
+  font:12px ui-monospace,Consolas,monospace;background:#fff;color:var(--dim)}
+
+/* ---------- top bar */
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;
+  padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);min-height:52px}
+header .brand{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .sp{flex:1}
+.chip{font-size:14px;color:var(--dim);white-space:nowrap}
+.tbtn{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;
+  padding:6px 11px;font-size:14px;white-space:nowrap;min-height:36px}
+.tbtn:hover{border-color:var(--faint)}
+
+/* ---------- intro / thanks */
+.page{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:26px;line-height:1.25;margin:8px 0 12px}
+.lead{font-size:17px;color:var(--ink);margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.card h2{font-size:17px;margin:0 0 8px}
+.rules{margin:0;padding-inline-start:20px}
+.rules li{margin:5px 0}
+.gbar{height:10px;background:#e6eae8;border-radius:5px;overflow:hidden;margin:8px 0 4px}
+.gbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.gnum{font-size:14px;color:var(--dim)}
+label.nl{display:block;font-weight:600;margin:4px 0 6px}
+input.name{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink);font-size:16px}
+.small{font-size:14px;color:var(--dim)}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;
+  padding:0 26px;border-radius:10px;border:0;background:var(--acc);color:var(--acc-ink);
+  font-weight:700;font-size:17px}
+.big:disabled{background:#b9c4bf;color:#fff;cursor:not-allowed}
+.ghost{min-height:50px;padding:0 18px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.demo{background:#fff4e5;border:1px solid #f0c78a;color:#6b3f06;border-radius:8px;
+  padding:8px 12px;font-size:14px;margin:10px 0}
+
+/* ---------- work screen */
+#work{display:grid;grid-template-rows:auto 1fr;min-height:calc(100dvh - 52px)}
+#imgwrap{position:relative;background:var(--img);display:flex;align-items:center;
+  justify-content:center;height:min(48dvh,520px);cursor:zoom-in}
+#imgwrap img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+#imgwrap .hint{position:absolute;inset-inline-start:10px;bottom:8px;background:rgba(0,0,0,.6);
+  color:#e9eef0;font-size:13px;padding:3px 9px;border-radius:6px;pointer-events:none}
+#imgwrap .spin{position:absolute;color:#cfd8dc;font-size:14px}
+#panel{display:flex;flex-direction:column;min-height:0}
+#qs{padding:12px 14px 8px;flex:1}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:14px 14px 12px;margin:0 0 12px;box-shadow:var(--shadow)}
+.q.active{border-color:#9cc7b1}
+.qn{font-size:13px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.03em}
+.q h2{font-size:19px;line-height:1.3;margin:4px 0 6px}
+.def{margin:0 0 6px;color:var(--ink);font-size:15px}
+.note{margin:0 0 10px;color:var(--dim);font-size:14px;padding-inline-start:10px;
+  border-inline-start:3px solid var(--line)}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:start;
+  text-align:start;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink);min-height:48px}
+.opt:hover{border-color:var(--faint)}
+.opt .k{grid-row:span 2;align-self:center}
+.opt b{font-size:16px}
+.opt .ds{font-size:14px;color:var(--dim);line-height:1.4}
+.opt.sel{border-color:var(--acc);background:var(--acc-soft)}
+.opt.sel b{color:var(--acc)}
+.opt.cant b{font-weight:600;color:var(--dim)}
+.bar{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;
+  padding-bottom:max(10px,env(safe-area-inset-bottom));background:var(--panel);
+  border-top:1px solid var(--line)}
+.bar .sp{flex:1}
+.bar .st{font-size:13px;color:var(--faint);white-space:nowrap}
+.bar .big{min-height:48px;padding:0 20px}
+.link{background:none;border:0;color:var(--dim);text-decoration:underline;padding:8px 4px;
+  font-size:14px;min-height:44px}
+.kh{font-size:13px;color:var(--faint);padding:0 14px 10px}
+
+/* phone: the photo stays in view while the questions scroll under it */
+@media (max-width:899px){
+  #imgwrap{position:sticky;top:52px;z-index:3;height:36dvh}
+  .q{scroll-margin-top:calc(52px + 36dvh + 10px)}
+}
+/* desktop: photo beside the questions */
+@media (min-width:900px){
+  #work{grid-template-rows:none;grid-template-columns:minmax(0,1fr) 460px;height:calc(100dvh - 52px)}
+  #imgwrap{height:auto}
+  #panel{border-inline-start:1px solid var(--line);overflow:hidden}
+  #qs{overflow-y:auto}
+}
+
+/* ---------- overlays */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(10,14,16,.55);display:flex;
+  align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}
+.ov .box{background:var(--panel);border-radius:14px;max-width:720px;width:100%;padding:18px 20px 22px}
+.ov .box h2{margin:0 0 10px;font-size:20px}
+.fdef{border-top:1px solid var(--line);padding:10px 0}
+.fdef b{display:block}
+.fdef p{margin:3px 0 0;font-size:14px;color:var(--dim)}
+#zoom{background:#000;padding:0;align-items:center;cursor:zoom-out}
+#zoom img{max-width:none;max-height:none;width:auto;height:auto;margin:auto}
+#zoom .x{position:fixed;top:10px;inset-inline-end:10px;z-index:21}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<header>
+  <span class="brand" id="brand"></span>
+  <span class="sp"></span>
+  <span class="chip hidden" id="mycount"></span>
+  <button class="tbtn" id="helpBtn"></button>
+  <button class="tbtn" id="langBtn" lang=""></button>
+</header>
+
+<!-- intro -->
+<main id="intro" class="page hidden">
+  <h1 id="t_title"></h1>
+  <p class="lead" id="t_lead"></p>
+  <div id="demo1" class="demo hidden"></div>
+  <div class="card">
+    <div class="gnum" id="g1"></div>
+    <div class="gbar"><i id="gb1"></i></div>
+  </div>
+  <div class="card">
+    <h2 id="t_rules_h"></h2>
+    <ol class="rules" id="t_rules"></ol>
+  </div>
+  <div class="card">
+    <label class="nl" for="name" id="t_name"></label>
+    <input class="name" id="name" autocomplete="off" maxlength="60">
+    <p class="small" id="t_privacy"></p>
+  </div>
+  <div class="row"><button class="big" id="startBtn"></button></div>
+</main>
+
+<!-- labelling -->
+<main id="work" class="hidden">
+  <div id="imgwrap" title="">
+    <span class="spin">...</span>
+    <img id="img" alt="">
+    <span class="hint" id="t_zoom"></span>
+  </div>
+  <div id="panel">
+    <div id="qs"></div>
+    <div class="kh" id="t_keys"></div>
+    <div class="bar">
+      <button class="link" id="skipBtn"></button>
+      <button class="link" id="stopBtn"></button>
+      <span class="sp"></span>
+      <span class="st" id="status"></span>
+      <button class="big" id="nextBtn" disabled></button>
+    </div>
+  </div>
+</main>
+
+<!-- thanks -->
+<main id="thanks" class="page hidden">
+  <h1 id="t_thanks_h"></h1>
+  <p class="lead" id="t_thanks"></p>
+  <div class="card">
+    <div class="gnum" id="g2"></div>
+    <div class="gbar"><i id="gb2"></i></div>
+  </div>
+  <div class="row"><button class="big" id="moreBtn"></button></div>
+</main>
+
+<div class="ov hidden" id="help" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2 id="h_rules_h"></h2>
+    <ol class="rules" id="h_rules"></ol>
+    <div id="h_defs" style="margin-top:14px"></div>
+    <div class="row"><button class="big" id="helpClose"></button></div>
+  </div>
+</div>
+<div class="ov hidden" id="zoom"><button class="tbtn x" id="zoomClose" style="background:#fff"></button><img id="zimg" alt=""></div>
+
+<script>
+"use strict";
+const EP = ((window.CROWD_CONFIG || {}).endpoint || "").trim();
+const $ = id => document.getElementById(id);
+let D = null, S = null, KEY = "", counts = {}, totals = {labels: 0, contributors: 0};
+let cur = null, answers = {}, t0 = 0, focusQ = 0, lastPhoto = "", refreshIn = 5;
+
+function tr(o) { return o ? (o[S.lang] || o.en || "") : ""; }
+function U(k) { return tr(D.ui[k]); }
+function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+function uid() {
+  const a = new Uint8Array(8); crypto.getRandomValues(a);
+  return "c" + Array.from(a, b => b.toString(16).padStart(2, "0")).join("");
+}
+
+/* ---------------------------------------------------------------- load */
+async function boot() {
+  D = await (await fetch("data.json", {cache: "no-cache"})).json();
+  KEY = "crowd:" + D.build_id;
+  S = JSON.parse(localStorage.getItem(KEY) || "null") || {
+    cid: uid(), name: "", lang: (navigator.language || "").startsWith("he") ? "he" : "en",
+    done: [], seen: [], n: 0, outbox: []};
+  save();
+  $("helpBtn").onclick = () => openHelp();
+  $("helpClose").onclick = () => $("help").classList.add("hidden");
+  $("help").onclick = e => { if (e.target.id === "help") $("help").classList.add("hidden"); };
+  $("langBtn").onclick = () => { S.lang = S.lang === "he" ? "en" : "he"; save(); paint(); };
+  $("startBtn").onclick = start;
+  $("moreBtn").onclick = start;
+  $("nextBtn").onclick = next;
+  $("skipBtn").onclick = skip;
+  $("stopBtn").onclick = finish;
+  $("imgwrap").onclick = () => { $("zimg").src = $("img").src; $("zoom").classList.remove("hidden"); };
+  $("zoom").onclick = () => $("zoom").classList.add("hidden");
+  document.addEventListener("keydown", onKey);
+  window.addEventListener("pagehide", beacon);
+  $("name").value = S.name || "";
+  paint();
+  show("intro");
+  refreshCounts();
+  flush();
+}
+
+/* ---------------------------------------------------------------- text */
+function paint() {
+  const he = S.lang === "he";
+  document.documentElement.lang = S.lang;
+  document.documentElement.dir = he ? "rtl" : "ltr";
+  $("brand").textContent = U("title");
+  $("langBtn").textContent = U("lang_other");
+  $("langBtn").lang = he ? "en" : "he";
+  $("helpBtn").textContent = U("help");
+  for (const k of ["title", "lead", "rules_h", "name", "privacy", "zoom", "keys", "thanks_h", "thanks"])
+    if ($("t_" + k)) $("t_" + k).textContent = U(k === "name" ? "name_label" : k);
+  $("name").placeholder = U("name_ph");
+  fillList($("t_rules"), D.ui.rules);
+  $("startBtn").textContent = S.n ? U("resume") : U("start");
+  $("moreBtn").textContent = U("more");
+  $("nextBtn").textContent = U("next");
+  $("skipBtn").textContent = U("skip");
+  $("stopBtn").textContent = U("stop");
+  $("zoomClose").textContent = U("zoom_close");
+  $("helpClose").textContent = U("resume");
+  $("demo1").textContent = U("demo");
+  $("demo1").classList.toggle("hidden", !!EP);
+  paintCount(); paintGlobal();
+  if (cur) renderQs();
+}
+function fillList(el, obj) {
+  el.innerHTML = "";
+  for (const s of tr(obj) || []) { const li = document.createElement("li"); li.textContent = s; el.appendChild(li); }
+}
+function paintCount() {
+  $("mycount").textContent = S.n ? `${U("you_did")}: ${S.n}` : "";
+  $("mycount").classList.toggle("hidden", !S.n);
+}
+function paintGlobal() {
+  const want = D.tasks.length * D.target;
+  let got = 0;
+  for (const t of D.tasks) got += Math.min(counts[t.t] || 0, D.target);
+  const pct = want ? Math.round(100 * got / want) : 0;
+  for (const i of ["1", "2"]) {
+    $("g" + i).textContent = `${U("progress_all")}: ${pct}%`;
+    $("gb" + i).style.width = pct + "%";
+  }
+}
+function show(id) {
+  for (const s of ["intro", "work", "thanks"]) $(s).classList.toggle("hidden", s !== id);
+  window.scrollTo(0, 0);
+}
+function openHelp() {
+  fillList($("h_rules"), D.ui.rules);
+  $("h_rules_h").textContent = U("rules_h");
+  const box = $("h_defs"); box.innerHTML = "";
+  for (const [name, f] of Object.entries(D.fields)) {
+    const d = document.createElement("div"); d.className = "fdef";
+    const b = document.createElement("b"); b.textContent = tr(f.q);
+    const p = document.createElement("p"); p.textContent = tr(f.d);
+    d.append(b, p); box.appendChild(d);
+  }
+  $("help").classList.remove("hidden");
+}
+
+/* ---------------------------------------------------------------- counts (JSONP) */
+function refreshCounts() {
+  if (!EP) {                       // demo: count this browser's own saved rows
+    const rows = JSON.parse(localStorage.getItem("crowd:demo_rows") || "[]");
+    const seen = {}; counts = {};
+    for (const r of rows) {
+      if (r.answer === "_skip" || seen[r.task_id + r.contributor_id]) continue;
+      seen[r.task_id + r.contributor_id] = 1; counts[r.task_id] = (counts[r.task_id] || 0) + 1;
+    }
+    paintGlobal(); return Promise.resolve();
+  }
+  return new Promise(res => {
+    const cb = "cc" + Date.now();
+    const s = document.createElement("script");
+    const done = () => { delete window[cb]; s.remove(); res(); };
+    window[cb] = j => { if (j && j.tasks) { counts = j.tasks; totals = j; paintGlobal(); } done(); };
+    s.onerror = done;
+    setTimeout(done, 8000);
+    s.src = EP + (EP.includes("?") ? "&" : "?") + "action=counts&callback=" + cb;
+    document.body.appendChild(s);
+  });
+}
+
+/* ---------------------------------------------------------------- assignment */
+function pick() {
+  const done = new Set(S.done), seen = new Set(S.seen);
+  let min = Infinity, pool = [];
+  for (const t of D.tasks) {
+    if (done.has(t.t)) continue;
+    const c = counts[t.t] || 0;
+    if (c >= D.target) continue;
+    if (c < min) { min = c; pool = [t]; } else if (c === min) pool.push(t);
+  }
+  if (!pool.length) return null;
+  const photo = t => t.img;
+  const fresh = pool.filter(t => !seen.has(photo(t)) && photo(t) !== lastPhoto);
+  const notLast = pool.filter(t => photo(t) !== lastPhoto);
+  const from = fresh.length ? fresh : (notLast.length ? notLast : pool);
+  return from[Math.floor(Math.random() * from.length)];
+}
+
+function start() {
+  S.name = $("name").value.trim().slice(0, 60); save();
+  nextTask();
+}
+async function nextTask() {
+  if (--refreshIn <= 0) { refreshIn = 5; await refreshCounts(); }
+  cur = pick();
+  if (!cur) { finish(true); return; }
+  answers = {}; focusQ = 0; t0 = performance.now();
+  $("img").classList.add("hidden");
+  document.querySelector("#imgwrap .spin").classList.remove("hidden");
+  $("img").onload = () => { $("img").classList.remove("hidden");
+                            document.querySelector("#imgwrap .spin").classList.add("hidden"); };
+  $("img").src = cur.img;
+  preload();
+  show("work");
+  renderQs();
+  setStatus("");
+}
+function preload() {
+  const t = pick(); if (t) { const i = new Image(); i.src = t.img; }
+}
+
+/* ---------------------------------------------------------------- questions */
+function renderQs() {
+  const box = $("qs"); box.innerHTML = "";
+  cur.items.forEach(([item, field], qi) => {
+    const f = D.fields[field];
+    const q = document.createElement("section"); q.className = "q"; q.dataset.qi = qi;
+    if (cur.items.length > 1) {
+      const n = document.createElement("div"); n.className = "qn";
+      n.textContent = `${U("q_of")} ${qi + 1} / ${cur.items.length}`; q.appendChild(n);
+    }
+    const h = document.createElement("h2"); h.textContent = tr(f.q); h.id = "qh" + qi;
+    const d = document.createElement("p"); d.className = "def"; d.textContent = tr(f.d);
+    q.append(h, d);
+    if (f.note) { const nt = document.createElement("p"); nt.className = "note"; nt.textContent = tr(f.note); q.appendChild(nt); }
+    const opts = document.createElement("div"); opts.className = "opts";
+    opts.setAttribute("role", "radiogroup"); opts.setAttribute("aria-labelledby", h.id);
+    const vals = f.order.concat(f.cant_tell ? ["_cant_tell"] : []);
+    vals.forEach((v, k) => {
+      const o = v === "_cant_tell" ? {label: D.ui.cant_tell, desc: D.ui.cant_tell_d} : f.opts[v];
+      const b = document.createElement("button"); b.type = "button";
+      b.className = "opt" + (v === "_cant_tell" ? " cant" : "") + (answers[item] && answers[item].v === v ? " sel" : "");
+      b.setAttribute("role", "radio"); b.setAttribute("aria-checked", answers[item] && answers[item].v === v ? "true" : "false");
+      const kk = document.createElement("kbd"); kk.className = "k"; kk.textContent = k + 1;
+      const lb = document.createElement("b"); lb.textContent = tr(o.label);
+      const ds = document.createElement("span"); ds.className = "ds"; ds.textContent = tr(o.desc);
+      b.append(kk, lb, ds);
+      b.onclick = () => choose(qi, v);
+      opts.appendChild(b);
+    });
+    q.appendChild(opts);
+    box.appendChild(q);
+  });
+  markActive();
+}
+function markActive() {
+  document.querySelectorAll(".q").forEach(q => q.classList.toggle("active", +q.dataset.qi === focusQ && cur.items.length > 1));
+  $("nextBtn").disabled = !cur.items.every(([item]) => answers[item]);
+}
+function choose(qi, v) {
+  const [item] = cur.items[qi];
+  answers[item] = {v, ms: Math.round(performance.now() - t0)};
+  renderQs();
+  const open = cur.items.findIndex(([it]) => !answers[it]);
+  focusQ = open === -1 ? qi : open;
+  markActive();
+  if (open !== -1 && open !== qi) {
+    const el = document.querySelector(`.q[data-qi="${open}"]`);
+    if (el) el.scrollIntoView({behavior: "smooth", block: "start"});
+  } else if (open === -1) {
+    $("nextBtn").focus({preventScroll: true});
+  }
+}
+function onKey(e) {
+  if ($("work").classList.contains("hidden") || !$("help").classList.contains("hidden")) return;
+  if (e.target.tagName === "INPUT") return;
+  if (!$("zoom").classList.contains("hidden")) { if (e.key === "Escape") $("zoom").classList.add("hidden"); return; }
+  if (e.key === "Enter" && !$("nextBtn").disabled) { e.preventDefault(); next(); return; }
+  if (e.key.toLowerCase() === "z") { $("imgwrap").click(); return; }
+  const n = parseInt(e.key, 10);
+  if (!n) return;
+  const f = D.fields[cur.items[focusQ][1]];
+  const vals = f.order.concat(f.cant_tell ? ["_cant_tell"] : []);
+  if (n <= vals.length) { e.preventDefault(); choose(focusQ, vals[n - 1]); }
+}
+
+/* ---------------------------------------------------------------- saving */
+function rowsFor(answer) {
+  const now = new Date().toISOString();
+  return cur.items.map(([item, field]) => ({
+    label_id: S.cid + "_" + item, contributor_id: S.cid, name: S.name, lang: S.lang,
+    task_id: cur.t, item_id: item, field,
+    answer: answer || answers[item].v, rt_ms: answer ? "" : answers[item].ms,
+    client_time: now, build_id: D.build_id, seq: S.n + 1,
+    device: window.innerWidth < 900 ? "mobile" : "desktop"}));
+}
+function finishTask(rows, counted) {
+  S.outbox.push(...rows);
+  S.done.push(cur.t);
+  if (!S.seen.includes(cur.img)) S.seen.push(cur.img);
+  if (counted) { S.n += 1; counts[cur.t] = (counts[cur.t] || 0) + 1; }
+  lastPhoto = cur.img;
+  save(); paintCount(); paintGlobal(); flush();
+}
+function next() {
+  if (!cur || !cur.items.every(([item]) => answers[item])) return;
+  finishTask(rowsFor(), true);
+  nextTask();
+}
+function skip() { if (cur) { finishTask(rowsFor("_skip"), false); nextTask(); } }
+function finish(allDone) {
+  cur = null;
+  $("t_thanks").textContent = allDone === true ? U("all_done") : U("thanks");
+  $("moreBtn").classList.toggle("hidden", allDone === true);
+  show("thanks");
+  flush();
+}
+function setStatus(k) { $("status").textContent = k ? U(k) : ""; }
+let flushing = false;
+async function flush() {
+  if (flushing || !S.outbox.length) return;
+  if (!EP) {
+    const rows = JSON.parse(localStorage.getItem("crowd:demo_rows") || "[]");
+    rows.push(...S.outbox); localStorage.setItem("crowd:demo_rows", JSON.stringify(rows));
+    S.outbox = []; save(); setStatus("saved"); return;
+  }
+  flushing = true; setStatus("saving");
+  const batch = S.outbox.slice(0, 20);
+  try {
+    await fetch(EP, {method: "POST", mode: "no-cors",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify({rows: batch})});
+    S.outbox.splice(0, batch.length); save(); setStatus("saved");
+    flushing = false;
+    if (S.outbox.length) flush();
+  } catch (err) {
+    flushing = false; setStatus("offline");
+    setTimeout(flush, 15000);
+  }
+}
+function beacon() {
+  // last chance when the tab closes; the outbox is kept, duplicates are removed by label_id
+  if (EP && S && S.outbox.length && navigator.sendBeacon)
+    navigator.sendBeacon(EP, new Blob([JSON.stringify({rows: S.outbox.slice(0, 20)})], {type: "text/plain"}));
+}
+
+boot().catch(err => { document.body.innerHTML = "<p style='padding:20px'>Could not load: " + err + "</p>"; });
+</script>
+</body>
+</html>
